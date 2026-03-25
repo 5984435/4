@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Right. Nobody Cares. — Julian Locke</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* === RESET + VARIABLES === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:          #1a1208;
+      --warm-mid:     #5c4a2a;
+      --accent:       #c8622a;
+      --accent-light: #f0e0d0;
+      --paper:        #faf7f2;
+      --rule:         #e0d8cc;
+      --serif:        'Playfair Display', Georgia, serif;
+      --body:         'Source Serif 4', Georgia, serif;
+      --mono:         'DM Mono', monospace;
+    }
+
+    html { background: var(--paper); }
+
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.8;
+      font-size: 18px;
+      font-weight: 300;
+    }
+
+    /* === TOP BAR === */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 100;
+    }
+    .topbar-pub {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+    .topbar-dot { color: var(--rule); }
+    .topbar-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .topbar-read {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--warm-mid);
+    }
+
+    /* === HERO === */
+    .hero {
+      max-width: 760px;
+      margin: 72px auto 0;
+      padding: 0 32px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 3px 10px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 24px;
+    }
+    .subtitle {
+      font-size: 1.18rem;
+      color: var(--warm-mid);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent);
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .byline-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .byline-info {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--warm-mid);
+      line-height: 1.6;
+    }
+    .byline-name {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* === CONTENT === */
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+    .content p {
+      margin-bottom: 22px;
+    }
+    .content strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .content em {
+      font-style: italic;
+    }
+
+    /* === SECTION HEADERS === */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 56px 0 28px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* === PULL QUOTE === */
+    .pull-quote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 28px 36px;
+      margin: 40px 0;
+      border-radius: 0 2px 2px 0;
+    }
+    .pull-quote p {
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .pull-quote cite {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      font-style: normal;
+    }
+
+    /* === CALLOUT BOX === */
+    .callout {
+      background: var(--ink);
+      color: var(--accent-light);
+      padding: 28px 36px;
+      border-radius: 2px;
+      margin: 40px 0;
+    }
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .callout p {
+      font-size: .95rem;
+      line-height: 1.75;
+      color: #d0c4b4;
+      margin-bottom: 0;
+    }
+    .callout p + p {
+      margin-top: 12px;
+    }
+    .callout .formula {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin: 16px 0 8px;
+      letter-spacing: .02em;
+    }
+
+    /* === ARTICLE IMAGE === */
+    .article-img {
+      margin: 40px 0;
+      text-align: center;
+    }
+    .article-img img {
+      max-width: 100%;
+      border-radius: 2px;
+    }
+    .article-img figcaption {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--warm-mid);
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    /* === CTA NEWSLETTER === */
+    .cta-wrapper {
+      background: var(--ink);
+      padding: 72px 32px;
+      margin-top: 0;
+    }
+    .cta-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .cta-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .cta-eyebrow span {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .cta-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #faf7f2;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -.01em;
+    }
+    .cta-heading em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .cta-body {
+      font-family: var(--body);
+      font-size: .98rem;
+      font-weight: 300;
+      color: #b8a898;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .cta-bullets {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+    .cta-bullets li {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .05em;
+      color: #d0c4b4;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cta-bullets li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .cta-form { margin-bottom: 16px; }
+    .seva-fields.formkit-fields {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      width: 100%;
+    }
+    .formkit-field { flex: 1 1 auto; }
+    .formkit-input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #faf7f2;
+      outline: none;
+    }
+    .formkit-input::placeholder { color: #6b5a4a; opacity: 1; }
+    .formkit-input:focus { border-color: var(--accent); }
+    .formkit-submit {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity .2s;
+      padding: 0;
+    }
+    .formkit-submit > span {
+      display: block;
+      padding: 14px 28px;
+    }
+    .formkit-submit:hover { opacity: .88; }
+    .cta-disclaimer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: #6b5a4a;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .cta-disclaimer strong {
+      color: #a0907e;
+      font-weight: 500;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      .hero { padding: 0 20px; margin-top: 48px; }
+      .content { padding: 0 20px 80px; }
+      h1 { font-size: 1.8rem; }
+      .topbar { padding: 12px 20px; }
+      .pull-quote { padding: 20px 22px; }
+      .callout { padding: 22px 22px; }
+      .seva-fields.formkit-fields { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-pub">Julian Locke</span>
+    <span class="topbar-dot">·</span>
+    <span class="topbar-tag">Influence</span>
+    <span class="topbar-read">5 min read</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="tag-pill">Influence &amp; Power</div>
+    <h1>You're Right. Nobody Cares.</h1>
+    <p class="subtitle">The behavioral science of influence has nothing to do with being correct — and the sooner you accept that, the faster your life changes.</p>
+    <div class="byline">
+      <div class="byline-avatar">JL</div>
+      <div class="byline-info">
+        <span class="byline-name">Julian Locke</span><br>
+        March 11, 2026 · 5 min read
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE CONTENT -->
+  <main class="content">
+
+    <p>You've been right your whole life. And nobody gives a shit.</p>
+
+    <p>The colleague who got promoted over you said things that were wrong, vague, and sometimes outright stupid. You knew it. Your boss knew it. He still got the meeting. He still got the budget. He still got the deal.</p>
+
+    <p>That's not politics. That's not luck. That's influence. And you don't have it.</p>
+
+    <!-- IMAGE 1 -->
+    <figure class="article-img">
+      <img src="img-1.png" alt="Crumpled research documents on a dark desk" />
+      <figcaption>Correctness without influence is invisible</figcaption>
+    </figure>
+
+    <p>I spent 14 months building a consulting pitch that was, objectively, the most well-researched document in any room I walked into. $18,000 sunk into research, testing, and redesigns.</p>
+
+    <p>Nobody hired me.</p>
+
+    <p>The guy down the hall — less data, worse ideas, three times as many clients — got every contract I wanted. I hated him for two years before I finally asked the right question: What does he have that I don't?</p>
+
+    <p>John Levy answered it. He's a behavioral scientist whose clients include Microsoft, Google, and Samsung — from Fortune 500 corporations to startups trying to grow fast. New York Times and Wall Street Journal bestselling author. His book <em>The Science of Influence</em> isn't about charisma or networking tactics. It's a formula.</p>
+
+    <div class="callout">
+      <div class="callout-label">The Formula</div>
+      <div class="formula">Influence = Connection × Trust × Community Sense</div>
+      <p>Three variables. Multiplied together. If any one of them is zero, your influence is zero — no matter how good your ideas are. This is the mechanism Levy derived from behavioral science, neuroscience, and behavioral economics research.</p>
+    </div>
+
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Connection Is Not Knowing Their Name</h2>
+    </div>
+
+    <p>Connection is mutual interest. Two people who both give a damn about who the other one is — not just what they can offer.</p>
+
+    <p>Psychologist Brett Pelham's research is clear: people bond faster and more durably when they share common ground. Same background, same struggles, same obsessions. This isn't soft psychology — it's documented behavioral pattern.</p>
+
+    <p>Neuroscientist Mo Ran Saff studied couples who formed through dating apps and found the same signal: the more common reference points two people shared, the more likely they were to build a lasting partnership. The finding extends beyond romance into every form of human relationship.</p>
+
+    <p>Think about your last networking event. You walked out with 40 business cards and remembered three faces. That's because every conversation was transactional — one person pitching at another person pitching. Nobody looking for common ground. Nobody curious about the other person.</p>
+
+    <blockquote class="pull-quote">
+      <p>"You kill connection the moment you walk in looking for what you can get."</p>
+      <cite>— Julian Locke</cite>
+    </blockquote>
+
+    <p>The fix isn't to be more charming. It's to be actually interested. Find the common thread before you say anything about yourself. That one shift changes how every conversation ends.</p>
+
+    <!-- IMAGE 2 -->
+    <figure class="article-img">
+      <img src="img-2.png" alt="Three interlocked brass gears on dark wood surface" />
+      <figcaption>Three variables — miss one and the equation collapses</figcaption>
+    </figure>
+
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>The Three Layers of Trust</h2>
+    </div>
+
+    <p>Trust is not a single thing. It's three dimensions stacked on top of each other. Miss any one and the whole structure fails.</p>
+
+    <p><strong>Competence.</strong> Research from the Kellogg School of Management confirms the uncomfortable truth: people evaluate your packaging before they evaluate your ideas. Your track record, your presentation, your visible credentials. That's not shallow — it's rational. Nobody hands a scalpel to a five-year-old, no matter how much they like him. Before you open your mouth, you're already being assessed.</p>
+
+    <p><strong>Vulnerability.</strong> This is the one that cost me years to accept.</p>
+
+    <p>Showing weakness builds more trust than showing strength. Psychologists call it the Vulnerability Loop — when you're the first to disclose a real failure, the other person feels safe to do the same. That mutual risk creates bonds that no credential, degree, or track record ever replicates.</p>
+
+    <div class="callout">
+      <div class="callout-label">The Vulnerability Loop</div>
+      <p>When you expose your weakness first, you give the other person permission to do the same. That mutual disclosure — both sides taking real risk — creates trust that no polished presentation can manufacture. Research consistently shows that the first person to admit a genuine failure in a conversation becomes the most trusted person in the room.</p>
+    </div>
+
+    <p>I use this deliberately now. Early in any important conversation, I drop something I genuinely failed at — with specific details, not vague gestures. The tension in the room drops. The real conversation starts. The pretense disappears.</p>
+
+    <!-- IMAGE 3 -->
+    <figure class="article-img">
+      <img src="img-3.png" alt="Two hands, one extending toward the other in a dark cinematic frame" />
+      <figcaption>Vulnerability is not weakness — it's the mechanism</figcaption>
+    </figure>
+
+    <p><strong>Respect.</strong> Find what's genuinely good about the person across from you and acknowledge it. Not flattery. Actual recognition. Every person — even the difficult ones — has something worth seeing. Train that muscle until it's automatic.</p>
+
+    <p>Competence, honesty, respect. These three together create the structure that makes other people feel safe trusting you with things that matter to them.</p>
+
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Community Sense Is Built, Not Joined</h2>
+    </div>
+
+    <p>The third variable is the hardest to build and the most powerful once you have it.</p>
+
+    <p>Shared purpose — what Levy calls community sense — is what converts a collection of individuals into something that actually moves together.</p>
+
+    <p>The psychological mechanism is the IKEA Effect. Behavioral economists coined it after documenting a consistent cognitive bias: the more effort you invest in something, the more you value it. You paid $300 for a desk someone else built. You paid $200 for one you assembled yourself. You'd sell the store-bought one before you'd sell the one you built with your hands.</p>
+
+    <blockquote class="pull-quote">
+      <p>"The person who only receives value from a group eventually feels nothing for it."</p>
+      <cite>— Julian Locke</cite>
+    </blockquote>
+
+    <p>Human relationships work identically. The person who only takes from a group eventually feels nothing for it. The person who contributes — who shows up when it's inconvenient, who gives before they get — builds a stake they won't abandon.</p>
+
+    <!-- IMAGE 4 -->
+    <figure class="article-img">
+      <img src="img-4.png" alt="Multiple hands working on a shared object against a dark background" />
+      <figcaption>Shared effort creates what shared interest cannot</figcaption>
+    </figure>
+
+    <p>This is why "one for all, all for one" isn't just a rugby slogan. It's a behavioral blueprint. Shared purpose, shared effort, shared risk — that combination produces loyalty that no amount of correctness, credentials, or cleverness ever will.</p>
+
+    <p>If you're walking into relationships asking "what do I get from this?" before you ask "what am I building with these people?" — you're doing it in the wrong order.</p>
+
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>What to Do Now</h2>
+    </div>
+
+    <p>You already know what's wrong. You've been trying to win people over with correctness. It hasn't worked.</p>
+
+    <p>Stop.</p>
+
+    <p>Find common ground before you open your mouth in the next conversation that matters. Show one real weakness — something specific, something that costs you something to say. Then ask yourself honestly what you're actually contributing to the relationships you're trying to build.</p>
+
+    <p>Influence isn't built in presentations. It's built in 10,000 small moments where you chose connection over being right.</p>
+
+    <p>You have one of those moments today.</p>
+
+    <p><strong>Use it.</strong></p>
+
+  </main>
+
+  <!-- NEWSLETTER CTA -->
+  <section class="cta-wrapper">
+    <div class="cta-inner">
+      <div class="cta-eyebrow"><span></span>Julian Locke · Private Newsletter</div>
+      <h2 class="cta-heading">What Medium Won't<br><em>Let Me Publish.</em></h2>
+      <p class="cta-body">
+        The ideas in this article are just the surface. I send one email with the kind of thinking that gets flagged, throttled, or quietly buried on every major platform. No algorithm. No editor. No filter.
+      </p>
+      <ul class="cta-bullets">
+        <li>How the world actually works — the mechanics they don't teach in school</li>
+        <li>The real psychology of money, power, and leverage</li>
+        <li>How to use your subconscious mind the way high-performers actually do it</li>
+        <li>The conversations that happen behind closed doors — and what to do with them</li>
+        <li>Moves that look counterintuitive from the outside, but compound quietly</li>
+      </ul>
+      <div class="cta-form" id="cta-form-wrap">
+        <div class="seva-fields">
+          <div class="formkit-field">
+            <input class="formkit-input" id="brevo-email-input" type="email" placeholder="your@email.com" required aria-label="Email Address" />
+          </div>
+          <button class="formkit-submit" id="brevo-submit-btn" type="button">Get Access</button>
+        </div>
+      </div>
+      <p class="cta-disclaimer">
+        <strong>Only register if you're serious about changing your life. Casual readers need not apply.</strong>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var btn    = document.getElementById('brevo-submit-btn');
+    var input  = document.getElementById('brevo-email-input');
+    var wrap   = document.getElementById('cta-form-wrap');
+
+    if (!btn || !input) return;
+
+    btn.addEventListener('click', function() {
+      var email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending\u2026';
+
+      var formData = new FormData();
+      formData.append('EMAIL', email);
+      formData.append('email_address_check', '');
+      formData.append('locale', 'en');
+
+      fetch('https://fed3751b.sibforms.com/serve/MUIFACcwIB8ljAOF_HJ3nRb6_xUQclwKk8xpimBlsoH36ZoiNH76gKig7QFcdUvJiRnnm3VAvM_9n301ZdTJgNmxZRqhx0i24A3XgWLWChoRRpxb7dTln2W8m3GCQtN8Tl3l_Nn6-7J6yZYR1AODxCB5vAXA4-__EpcPhe1Hw8eg1pwCKDmSCht1j9mpjjU9-rDF-UWc9OMp_uzDVA==', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(function() {
+        wrap.innerHTML = [
+          '<div style="',
+          'background:rgba(200,98,42,.15);',
+          'border:1px solid #c8622a;',
+          'border-radius:2px;',
+          'padding:18px 28px;',
+          'font-family:var(--mono,monospace);',
+          'font-size:12px;',
+          'letter-spacing:.12em;',
+          'color:#ffffff;',
+          'text-align:center;',
+          'text-transform:uppercase;',
+          '">',
+          '\u2713\u2002 You\u2019re in. Please check your spam folder.',
+          '</div>'
+        ].join('');
+      });
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btn.click();
+    });
+  })();
+  </script>
+
+</body>
+</html>
